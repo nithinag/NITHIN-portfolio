@@ -1,0 +1,77 @@
+/* Scroll-driven identity stage & oversized condensed typography */
+.identity-stage {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Fixed vertical rhythm so swapping words never shifts layout */
+  min-height: clamp(4.25rem, min(14vw, 18.5vh), 12.25rem);
+  overflow: hidden;
+}
+
+.identity-slot {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity, clip-path;
+}
+
+.identity-word {
+  font-family: var(--font-display);
+  /* Calibrated for up to 14-character FUTUREPRENEUR. across 360px..1920px without clipping */
+  font-size: clamp(2.85rem, min(13vw, 17.5vh), 11.75rem);
+  line-height: 0.88;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-align: center;
+  margin: 0;
+  transform-origin: center bottom;
+  will-change: transform, opacity, clip-path;
+}
+
+/* Subtle 3-state progress ticks */
+.identity-step-pill {
+  height: 2px;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.22);
+  transition:
+    width 320ms var(--ease-editorial),
+    background-color 320ms var(--ease-editorial);
+}
+
+.identity-step-pill[data-active='true'] {
+  background-color: var(--text-primary);
+}
+
+@media (max-width: 1023px) {
+  .identity-stage {
+    min-height: clamp(3.75rem, min(14.5vw, 15.5vh), 8.75rem);
+  }
+
+  .identity-word {
+    font-size: clamp(2.75rem, min(12.8vw, 15vh), 8.5rem);
+  }
+}
+
+@media (max-width: 767px) {
+  .identity-stage {
+    min-height: clamp(3.25rem, min(14vw, 11svh), 5.25rem);
+  }
+
+  .identity-word {
+    font-size: clamp(2.65rem, min(12.8vw, 10.5svh), 4.75rem);
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .identity-step-pill {
+    transition: none;
+  }
+}

@@ -1,0 +1,113 @@
+/* Subtle hardware-accelerated hover & interaction primitives */
+.nav-pill {
+  background: rgba(21, 21, 21, 0.72);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.nav-item {
+  transition:
+    color 240ms var(--ease-editorial),
+    background-color 240ms var(--ease-editorial),
+    border-color 240ms var(--ease-editorial),
+    opacity 240ms var(--ease-editorial);
+}
+
+.control-circle {
+  background: rgba(21, 21, 21, 0.65);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition:
+    border-color 240ms var(--ease-editorial),
+    background-color 240ms var(--ease-editorial),
+    transform 240ms var(--ease-editorial),
+    color 240ms var(--ease-editorial);
+}
+
+.control-circle:hover:not(:disabled) {
+  border-color: var(--border-hover);
+  background: rgba(34, 34, 34, 0.85);
+  transform: translateY(-1px);
+}
+
+.control-circle:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.contact-btn {
+  background: rgba(21, 21, 21, 0.65);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition:
+    border-color 240ms var(--ease-editorial),
+    background-color 240ms var(--ease-editorial),
+    color 240ms var(--ease-editorial);
+}
+
+.contact-btn:hover {
+  border-color: var(--border-hover);
+  background: rgba(34, 34, 34, 0.85);
+}
+
+.contact-btn svg {
+  transition: transform 240ms var(--ease-editorial);
+}
+
+.contact-btn:hover svg {
+  transform: translate(1.5px, -1.5px);
+}
+
+/* Subtle scroll cue hairline */
+@keyframes scrollLine {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+    opacity: 0;
+  }
+  35% {
+    transform: scaleY(1);
+    transform-origin: top;
+    opacity: 0.75;
+  }
+  70% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+    opacity: 0.75;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+    opacity: 0;
+  }
+}
+
+.scroll-cue-line {
+  animation: scrollLine 2.8s var(--ease-editorial) infinite;
+}
+
+.mobile-menu-drawer {
+  will-change: transform, opacity;
+  transition:
+    opacity 320ms var(--ease-editorial),
+    transform 340ms var(--ease-editorial),
+    visibility 340ms var(--ease-editorial);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue-line {
+    animation: none;
+    opacity: 0.5;
+  }
+
+  .nav-item,
+  .control-circle,
+  .contact-btn,
+  .contact-btn svg,
+  .mobile-menu-drawer {
+    transition: none;
+  }
+}
